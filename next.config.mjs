@@ -8,8 +8,8 @@ const nextConfig = {
   // Se estiver rodando em project page do GitHub Pages (https://user.github.io/repo-name/),
   // descomente as linhas abaixo e substitua "repo-name" pelo nome do seu repositório.
   // Para user/org pages (https://user.github.io/), deixe as linhas comentadas.
-  // basePath: "/repo-name",
-  // assetPrefix: "/repo-name/",
+basePath: "/saas-example",
+assetPrefix: "/saas-example",
 };
 
 export default nextConfig;

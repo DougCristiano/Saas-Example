@@ -42,9 +42,8 @@ Outros scripts:
 ### Habilitar GitHub Pages
 
 1. Vá para **Settings** → **Pages** do seu repositório GitHub
-2. Em "Source", selecione **"Deploy from a branch"**
-3. Selecione a branch **`gh-pages`** e a pasta **`/ (root)`**
-4. Clique em "Save"
+2. Em "Source", selecione **"GitHub Actions"**
+3. Clique em "Save"
 
 ### CI/CD com GitHub Actions
 
@@ -53,7 +52,7 @@ O workflow `.github/workflows/deploy.yml` está configurado para:
 - Instala dependências com pnpm
 - Roda type check e lint
 - Faz build estático do Next.js
-- Deploy automaticamente para GitHub Pages (`gh-pages` branch)
+- Deploy automaticamente para GitHub Pages via GitHub Actions
 
 Não precisa fazer nada — assim que fizer push, a ação roda automaticamente. Verifique a aba **Actions** do seu repositório para acompanhar.
 

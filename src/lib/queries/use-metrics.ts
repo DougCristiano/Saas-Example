@@ -1,12 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import type { DashboardData, PeriodOption } from "@/types/metrics";
+import { getDashboardData } from "@/lib/mock-data";
 
 async function fetchDashboardData(period: PeriodOption): Promise<DashboardData> {
-  const res = await fetch(`/api/metrics?period=${period}`);
-  if (!res.ok) {
-    throw new Error("Falha ao carregar métricas do dashboard");
-  }
-  return res.json();
+  return Promise.resolve(getDashboardData(period));
 }
 
 export function metricsQueryOptions(period: PeriodOption) {
