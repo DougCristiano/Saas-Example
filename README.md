@@ -4,29 +4,76 @@ Painel administrativo de métricas (vendas, usuários, engajamento) para um SaaS
 
 ## Stack
 
-- **Next.js 14 (App Router)** + TypeScript estrito
-- **Tailwind CSS** + **Shadcn UI**
+- **Next.js 16** (Turbopack) + **React 19** + TypeScript 5.9.3
+- **Tailwind CSS 4** (CSS-first) + Radix UI
 - **Framer Motion** para microinterações
-- **Zustand** para estado de UI (filtros de período/categoria)
-- **TanStack Query** para cache/paginação/revalidação de dados de servidor
-- **Recharts** para os gráficos
+- **Zustand 5** para estado de UI (filtros de período/categoria)
+- **TanStack Query 5** para cache/paginação/revalidação de dados de servidor
+- **Recharts 3** para os gráficos
 - **next-themes** para dark mode
+- **Biome 1.9** para linting + formatting (substitui ESLint)
 - Dados via route handlers mock (`src/app/(dashboard)/api/*`), sem backend real
-- **pnpm** como gerenciador de pacotes
+- **pnpm 9.12.0** como gerenciador de pacotes
+- **Mise** para gerenciar versões de Node.js e pnpm
 
 ## Rodando localmente
 
+### Versão Rápida (com Mise recomendado)
+
 ```bash
+# 1. Instalar mise (primeira vez)
+curl https://mise.jdx.dev/install.sh | sh
+
+# 2. Ativar versões do projeto
+mise install
+
+# 3. Instalar dependências
 pnpm install
+
+# 4. Iniciar servidor
 pnpm dev
 ```
 
 Abra [http://localhost:3000](http://localhost:3000) — a rota raiz redireciona para `/dashboard`.
 
-Outros scripts:
-- `pnpm build` — build para produção (static export em `out/`)
-- `pnpm lint` — lint com ESLint
-- `pnpm typecheck` — type check com TypeScript
+### Versão sem Mise (manual)
+
+```bash
+# Requisitos: Node.js 22.14.0 + pnpm 9.12.0
+node -v    # v22.14.0
+pnpm -v    # 9.12.0
+
+pnpm install
+pnpm dev
+```
+
+### Scripts Disponíveis
+
+```bash
+pnpm dev          # 🚀 Servidor de desenvolvimento
+pnpm build        # 🔨 Build para produção (static export em `out/`)
+pnpm typecheck    # ✅ Type check com TypeScript
+pnpm lint         # 🔍 Lint com Biome
+pnpm lint:fix     # 🧹 Corrigir automaticamente com Biome
+pnpm format       # 💅 Formatar código com Biome
+```
+
+### Com Mise (Tasks)
+
+```bash
+mise run setup      # Setup completo (install + deps)
+mise run dev        # Servidor de desenvolvimento
+mise run build      # Build para produção
+mise run lint-check # TypeCheck + Lint
+mise run lint-fix   # Corrigir código automaticamente
+```
+
+### 📖 Documentação Completa
+
+- **[MISE.md](./MISE.md)** — Como usar Mise para versões consistentes
+- **[UPGRADE.md](./UPGRADE.md)** — Todas as mudanças e migrações realizadas
+- **[RESPONSIVIDADE.md](./RESPONSIVIDADE.md)** — Design responsivo e breakpoints
+- **[CLAUDE.md](./CLAUDE.md)** — Configuração do projeto
 
 ## Deploy com GitHub Pages
 

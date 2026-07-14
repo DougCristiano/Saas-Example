@@ -1,0 +1,56 @@
+# Configuração de versões do projeto com Mise
+#
+# Mise é um gerenciador de versões de runtime que garante que todos os desenvolvedores
+# usem as mesmas versões de ferramentas no projeto.
+#
+# Instalação de mise:
+# https://mise.jdx.dev/getting-started.html
+#
+# Uso:
+# - mise install      # Instala as versões especificadas
+# - mise ls           # Lista as versões ativas
+# - pnpm dev          # Automaticamente usa as versões do .mise.toml
+
+[env]
+# Ativa o mise automaticamente ao entrar no diretório do projeto
+_.python_autovenv = true
+
+[tools]
+# Node.js - Runtime JavaScript/TypeScript
+# Versão: 22.14.0 (LTS recente com suporte a Turbopack do Next 16)
+node = "22.14.0"
+
+# pnpm - Package Manager
+# Versão: 9.12.0 (especificada em package.json como packageManager)
+# Com pnpm, há menos chance de conflito de dependências que com npm/yarn
+pnpm = "9.12.0"
+
+[tasks]
+# Tasks rápidas para desenvolvimento comum
+# Use: mise run <task-name>
+
+"setup" = """
+  echo "🚀 Configurando projeto..."
+  pnpm install
+  echo "✅ Dependências instaladas!"
+"""
+
+"dev" = """
+  echo "🎯 Iniciando servidor de desenvolvimento..."
+  pnpm dev
+"""
+
+"build" = """
+  echo "🔨 Buildando para produção..."
+  pnpm build
+"""
+
+"lint-check" = """
+  echo "🔍 Verificando código com Biome..."
+  pnpm typecheck && pnpm lint
+"""
+
+"lint-fix" = """
+  echo "🧹 Corrigindo código automaticamente..."
+  pnpm lint:fix && pnpm format
+"""

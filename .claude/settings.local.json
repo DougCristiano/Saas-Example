@@ -18,7 +18,8 @@
       "Bash(pnpm build *)",
       "Bash(pkill -9 -f \"next dev\")",
       "Bash(timeout 20 bash -c '\\(pnpm dev > /tmp/test-dev.log 2>&1 &\\); sleep 6; curl -s -w \"\\\\n%{http_code}\\\\n\" http://localhost:3000/dashboard')",
-      "Bash(timeout 30 bash -c '\\(pnpm dev > /tmp/test-dev.log 2>&1 &\\); sleep 8; curl -s http://localhost:3000/dashboard | head -100')"
+      "Bash(timeout 30 bash -c '\\(pnpm dev > /tmp/test-dev.log 2>&1 &\\); sleep 8; curl -s http://localhost:3000/dashboard | head -100')",
+      "Bash(grep -E \"\\\\.\\(toml|md\\)$\")"
     ]
   }
 }
