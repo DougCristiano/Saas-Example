@@ -1,5 +1,5 @@
-import { create } from "zustand";
 import type { PeriodOption } from "@/types/metrics";
+import { create } from "zustand";
 
 type FilterState = {
   period: PeriodOption;

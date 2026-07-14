@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { animate, motion, useMotionValue, useTransform } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn, formatCurrency, formatNumber, formatPercentage } from "@/lib/utils";
@@ -25,15 +25,22 @@ function AnimatedValue({ value, unit }: { value: number; unit: KpiMetric["unit"]
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 
-  useEffect(() => rounded.on("change", (latest) => {
-    if (ref.current) ref.current.textContent = latest;
-  }), [rounded]);
+  useEffect(
+    () =>
+      rounded.on("change", (latest) => {
+        if (ref.current) ref.current.textContent = latest;
+      }),
+    [rounded]
+  );
 
   return <span ref={ref}>{formatByUnit(0, unit)}</span>;
 }
 
 export function KpiCard({ metric, index = 0 }: { metric: KpiMetric; index?: number }) {
-  const change = metric.previousValue === 0 ? 0 : ((metric.value - metric.previousValue) / metric.previousValue) * 100;
+  const change =
+    metric.previousValue === 0
+      ? 0
+      : ((metric.value - metric.previousValue) / metric.previousValue) * 100;
   const isPositive = change >= 0;
   const isGoodTrend = metric.id === "churn" ? !isPositive : isPositive;
 
@@ -45,7 +52,9 @@ export function KpiCard({ metric, index = 0 }: { metric: KpiMetric; index?: numb
     >
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-medium text-muted-foreground">{metric.label}</CardTitle>
+          <CardTitle className="text-sm font-medium text-muted-foreground">
+            {metric.label}
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">
@@ -54,7 +63,7 @@ export function KpiCard({ metric, index = 0 }: { metric: KpiMetric; index?: numb
           <div
             className={cn(
               "mt-1 flex items-center gap-1 text-xs font-medium",
-              isGoodTrend ? "text-success" : "text-destructive",
+              isGoodTrend ? "text-success" : "text-destructive"
             )}
           >
             {isPositive ? (

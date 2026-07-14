@@ -10,10 +10,11 @@ import type {
   UsersQueryParams,
 } from "@/types/metrics";
 
-/**
- * PRNG com seed fixa: os dados mock precisam ser idênticos entre o fetch no
- * servidor (render inicial) e qualquer recomputação no cliente, senão viram
- * mismatch de hidratação. Math.random() não serve aqui.
+/* Gerador de números pseudo-aleatórios com seed fixa
+ * Garante que os dados mock são idênticos entre:
+ * - Render no servidor (SSR)
+ * - Recomputação no cliente (hydration)
+ * Sem isso haveria mismatch de hidratação. Math.random() não funciona pois é não-determinístico.
  */
 function mulberry32(seed: number) {
   return function random() {
@@ -35,11 +36,32 @@ const PERIOD_TO_DAYS: Record<PeriodOption, number> = {
 const CATEGORIES = ["Assinaturas", "Marketplace", "Serviços", "Parcerias", "Outros"];
 
 const FIRST_NAMES = [
-  "Ana", "Bruno", "Carla", "Diego", "Elisa", "Fábio", "Gabriela", "Hugo",
-  "Isabela", "João", "Karina", "Lucas", "Mariana", "Nicolas", "Olívia", "Pedro",
+  "Ana",
+  "Bruno",
+  "Carla",
+  "Diego",
+  "Elisa",
+  "Fábio",
+  "Gabriela",
+  "Hugo",
+  "Isabela",
+  "João",
+  "Karina",
+  "Lucas",
+  "Mariana",
+  "Nicolas",
+  "Olívia",
+  "Pedro",
 ];
 const LAST_NAMES = [
-  "Silva", "Souza", "Oliveira", "Santos", "Pereira", "Costa", "Almeida", "Ribeiro",
+  "Silva",
+  "Souza",
+  "Oliveira",
+  "Santos",
+  "Pereira",
+  "Costa",
+  "Almeida",
+  "Ribeiro",
 ];
 
 function toIsoDate(date: Date) {
@@ -122,19 +144,34 @@ export function getCategoryBreakdown(period: PeriodOption): CategoryBreakdown[] 
   return raw.sort((a, b) => b.value - a.value);
 }
 
+/* Gera lista mock de transações para o período especificado
+ * @param period - Período (7d, 30d, 90d, custom)
+ * @param limit - Quantidade de transações a gerar (padrão: 8)
+ * @returns Array de transações mock
+ */
 export function getTransactions(period: PeriodOption, limit = 8): Transaction[] {
   const rand = mulberry32(PERIOD_TO_DAYS[period] * 53);
-  const statuses: Transaction["status"][] = ["completed", "completed", "completed", "pending", "failed"];
+  const statuses: Transaction["status"][] = [
+    "completed",
+    "completed",
+    "completed",
+    "pending",
+    "failed",
+  ];
   const referenceDate = new Date();
 
   return Array.from({ length: limit }, (_, i) => {
-    const first = FIRST_NAMES[Math.floor(rand() * FIRST_NAMES.length)];
-    const last = LAST_NAMES[Math.floor(rand() * LAST_NAMES.length)];
+    /* Non-null assertions seguras:
+     * Math.floor(rand() * array.length) sempre retorna índice válido [0, length-1]
+     * TypeScript não consegue inferir isso, então usamos ! para confirmar
+     */
+    const first = FIRST_NAMES[Math.floor(rand() * FIRST_NAMES.length)]!;
+    const last = LAST_NAMES[Math.floor(rand() * LAST_NAMES.length)]!;
     return {
       id: `txn-${period}-${i}`,
       userName: `${first} ${last}`,
       amount: Math.round(50 + rand() * 950),
-      status: statuses[Math.floor(rand() * statuses.length)],
+      status: statuses[Math.floor(rand() * statuses.length)]!,
       date: toIsoDate(dayOffset(referenceDate, Math.floor(rand() * PERIOD_TO_DAYS[period]))),
     };
   });
@@ -151,20 +188,27 @@ export function getDashboardData(period: PeriodOption): DashboardData {
 
 const TOTAL_MOCK_USERS = 137;
 
+/* Constrói lista completa de usuários mock (137 no total)
+ * Usado como base para paginação e filtros na tabela de usuários
+ * Gera nomes, emails, planos e datas aleatórios mas determinísticos
+ */
 function buildAllUsers(): UserRow[] {
   const rand = mulberry32(424242);
   const plans: UserRow["plan"][] = ["free", "free", "pro", "pro", "enterprise"];
   const referenceDate = new Date();
 
   return Array.from({ length: TOTAL_MOCK_USERS }, (_, i) => {
-    const first = FIRST_NAMES[Math.floor(rand() * FIRST_NAMES.length)];
-    const last = LAST_NAMES[Math.floor(rand() * LAST_NAMES.length)];
+    /* Non-null assertions seguras (veja explicação em getTransactions)
+     * Distribuição de planos: 40% free, 40% pro, 20% enterprise
+     */
+    const first = FIRST_NAMES[Math.floor(rand() * FIRST_NAMES.length)]!;
+    const last = LAST_NAMES[Math.floor(rand() * LAST_NAMES.length)]!;
     const name = `${first} ${last}`;
     return {
       id: `user-${i}`,
       name,
       email: `${first.toLowerCase()}.${last.toLowerCase()}${i}@example.com`,
-      plan: plans[Math.floor(rand() * plans.length)],
+      plan: plans[Math.floor(rand() * plans.length)]!,
       signupDate: toIsoDate(dayOffset(referenceDate, Math.floor(rand() * 400))),
       status: rand() > 0.15 ? "active" : "inactive",
       totalSpent: Math.round(rand() * 5000),
@@ -180,7 +224,7 @@ export function getUsers(params: UsersQueryParams): PaginatedResult<UserRow> {
   if (q.trim()) {
     const query = q.trim().toLowerCase();
     users = users.filter(
-      (u) => u.name.toLowerCase().includes(query) || u.email.toLowerCase().includes(query),
+      (u) => u.name.toLowerCase().includes(query) || u.email.toLowerCase().includes(query)
     );
   }
 

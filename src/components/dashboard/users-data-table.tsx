@@ -1,17 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 
+import { EmptyState } from "@/components/dashboard/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { EmptyState } from "@/components/dashboard/empty-state";
-import { formatCurrency, formatDate } from "@/lib/utils";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { useUsers } from "@/lib/queries/use-users";
+import { formatCurrency, formatDate } from "@/lib/utils";
 import type { UserRow, UsersQueryParams } from "@/types/metrics";
 
 const PAGE_SIZE = 10;
@@ -29,7 +36,9 @@ const SORTABLE_COLUMNS: { key: keyof UserRow; label: string }[] = [
   { key: "totalSpent", label: "Total gasto" },
 ];
 
-function readParams(searchParams: URLSearchParams): Required<Pick<UsersQueryParams, "q" | "sort" | "order" | "page">> {
+function readParams(
+  searchParams: URLSearchParams
+): Required<Pick<UsersQueryParams, "q" | "sort" | "order" | "page">> {
   return {
     q: searchParams.get("q") ?? "",
     sort: (searchParams.get("sort") as keyof UserRow) || "signupDate",
@@ -91,7 +100,10 @@ export function UsersDataTable() {
   return (
     <div className="space-y-4">
       <div className="relative max-w-sm">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+        <Search
+          className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+          aria-hidden="true"
+        />
         <Input
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
@@ -108,7 +120,10 @@ export function UsersDataTable() {
           ))}
         </div>
       ) : !data || data.items.length === 0 ? (
-        <EmptyState title="Nenhum usuário encontrado" description="Tente ajustar a busca ou os filtros." />
+        <EmptyState
+          title="Nenhum usuário encontrado"
+          description="Tente ajustar a busca ou os filtros."
+        />
       ) : (
         <>
           <Table>

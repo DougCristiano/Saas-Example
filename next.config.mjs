@@ -1,15 +1,20 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  output: "export",
+
+  // Configuração condicional por ambiente
+  // Em desenvolvimento: servidor dinâmico (pnpm dev funciona)
+  // Em produção: static export para GitHub Pages com basePath
+  ...(process.env.NODE_ENV === "production" && {
+    output: "export",
+    basePath: "/saas-example",
+    assetPrefix: "/saas-example",
+  }),
+
+  // Imagens não otimizadas para static export
   images: {
     unoptimized: true,
   },
-  // Se estiver rodando em project page do GitHub Pages (https://user.github.io/repo-name/),
-  // descomente as linhas abaixo e substitua "repo-name" pelo nome do seu repositório.
-  // Para user/org pages (https://user.github.io/), deixe as linhas comentadas.
-basePath: "/saas-example",
-assetPrefix: "/saas-example",
 };
 
 export default nextConfig;

@@ -1,6 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
-import type { DashboardData, PeriodOption } from "@/types/metrics";
 import { getDashboardData } from "@/lib/mock-data";
+import type { DashboardData, PeriodOption } from "@/types/metrics";
+import { useQuery } from "@tanstack/react-query";
 
 async function fetchDashboardData(period: PeriodOption): Promise<DashboardData> {
   return Promise.resolve(getDashboardData(period));

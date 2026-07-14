@@ -1,9 +1,17 @@
 "use client";
 
-import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 
-import { formatCurrency, formatDate, formatNumber } from "@/lib/utils";
 import { EmptyState } from "@/components/dashboard/empty-state";
+import { formatCurrency, formatDate, formatNumber } from "@/lib/utils";
 import type { TimeSeriesPoint } from "@/types/metrics";
 
 function ChartTooltip({
@@ -34,7 +42,9 @@ function ChartTooltip({
 
 export default function RevenueChart({ data }: { data: TimeSeriesPoint[] }) {
   if (data.length === 0) {
-    return <EmptyState title="Sem dados de receita" description="Ajuste o período para ver o gráfico." />;
+    return (
+      <EmptyState title="Sem dados de receita" description="Ajuste o período para ver o gráfico." />
+    );
   }
 
   return (

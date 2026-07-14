@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-import { SessionProvider } from "@/components/providers/session-provider";
 import { CollapsibleSidebar } from "@/components/dashboard/collapsible-sidebar";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
+import { SessionProvider } from "@/components/providers/session-provider";
 import { mockSession } from "@/lib/mock-session";
 
 export const metadata: Metadata = {

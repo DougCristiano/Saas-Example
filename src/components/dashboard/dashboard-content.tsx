@@ -1,14 +1,14 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { CategoryChart, RevenueChart } from "@/components/dashboard/chart-loaders";
+import { EmptyState } from "@/components/dashboard/empty-state";
 import { KpiCard } from "@/components/dashboard/kpi-card";
-import { RevenueChart, CategoryChart } from "@/components/dashboard/chart-loaders";
 import { TransactionsTable } from "@/components/dashboard/transactions-table";
 import { WidgetErrorBoundary } from "@/components/dashboard/widget-error-boundary";
-import { EmptyState } from "@/components/dashboard/empty-state";
-import { useFilterStore } from "@/stores/use-filter-store";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useMetrics } from "@/lib/queries/use-metrics";
+import { useFilterStore } from "@/stores/use-filter-store";
 
 function KpiGridSkeleton() {
   return (

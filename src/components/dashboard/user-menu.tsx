@@ -2,6 +2,7 @@
 
 import { LogOut, Settings, User as UserIcon } from "lucide-react";
 
+import { useSession } from "@/components/providers/session-provider";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -11,7 +12,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useSession } from "@/components/providers/session-provider";
 
 function getInitials(name: string) {
   return name

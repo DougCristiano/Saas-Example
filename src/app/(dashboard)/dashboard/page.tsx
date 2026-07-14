@@ -1,10 +1,10 @@
+import { HydrationBoundary, dehydrate } from "@tanstack/react-query";
 import type { Metadata } from "next";
-import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 
-import { getQueryClient } from "@/lib/query-client";
-import { metricsQueryOptions } from "@/lib/queries/use-metrics";
-import { getDashboardData } from "@/lib/mock-data";
 import { DashboardContent } from "@/components/dashboard/dashboard-content";
+import { getDashboardData } from "@/lib/mock-data";
+import { metricsQueryOptions } from "@/lib/queries/use-metrics";
+import { getQueryClient } from "@/lib/query-client";
 
 export const metadata: Metadata = {
   title: "Visão geral",

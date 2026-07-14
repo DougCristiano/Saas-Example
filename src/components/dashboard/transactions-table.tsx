@@ -1,12 +1,19 @@
 "use client";
 
-import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useState } from "react";
 
+import { EmptyState } from "@/components/dashboard/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { EmptyState } from "@/components/dashboard/empty-state";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import type { Transaction, TransactionStatus } from "@/types/metrics";
 
@@ -28,7 +35,12 @@ export function TransactionsTable({ transactions }: { transactions: Transaction[
   const [page, setPage] = useState(1);
 
   if (transactions.length === 0) {
-    return <EmptyState title="Nenhuma transação" description="Não há transações no período selecionado." />;
+    return (
+      <EmptyState
+        title="Nenhuma transação"
+        description="Não há transações no período selecionado."
+      />
+    );
   }
 
   const totalPages = Math.ceil(transactions.length / PAGE_SIZE);
@@ -52,7 +64,9 @@ export function TransactionsTable({ transactions }: { transactions: Transaction[
               <TableCell className="font-medium">{transaction.userName}</TableCell>
               <TableCell>{formatDate(transaction.date)}</TableCell>
               <TableCell>
-                <Badge variant={STATUS_VARIANT[transaction.status]}>{STATUS_LABEL[transaction.status]}</Badge>
+                <Badge variant={STATUS_VARIANT[transaction.status]}>
+                  {STATUS_LABEL[transaction.status]}
+                </Badge>
               </TableCell>
               <TableCell className="text-right">{formatCurrency(transaction.amount)}</TableCell>
             </TableRow>

@@ -1,6 +1,6 @@
-import { useQuery, keepPreviousData } from "@tanstack/react-query";
-import type { PaginatedResult, UserRow, UsersQueryParams } from "@/types/metrics";
 import { getUsers } from "@/lib/mock-data";
+import type { PaginatedResult, UserRow, UsersQueryParams } from "@/types/metrics";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 async function fetchUsers(params: UsersQueryParams): Promise<PaginatedResult<UserRow>> {
   return Promise.resolve(getUsers(params));

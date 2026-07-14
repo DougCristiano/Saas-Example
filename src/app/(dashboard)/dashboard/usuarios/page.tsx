@@ -1,10 +1,10 @@
+import { HydrationBoundary, dehydrate } from "@tanstack/react-query";
 import type { Metadata } from "next";
-import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 
-import { getQueryClient } from "@/lib/query-client";
-import { usersQueryOptions } from "@/lib/queries/use-users";
-import { getUsers } from "@/lib/mock-data";
 import { UsersDataTable } from "@/components/dashboard/users-data-table";
+import { getUsers } from "@/lib/mock-data";
+import { usersQueryOptions } from "@/lib/queries/use-users";
+import { getQueryClient } from "@/lib/query-client";
 import type { UserRow } from "@/types/metrics";
 
 export const metadata: Metadata = {

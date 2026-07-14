@@ -1,0 +1,81 @@
+/*
+ * Configuração do Biome (substitui ESLint + Prettier)
+ *
+ * Biome é um linter + formatter ultra-rápido (50-100x mais rápido que ESLint)
+ * Ferramentas combinadas em uma, sem necessidade de múltiplos plugins
+ */
+{
+  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+
+  /* Integração com VCS (Git)
+   * Permite que Biome respeite .gitignore automaticamente
+   */
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+
+  /* Pastas/arquivos ignorados (além de .gitignore) */
+  "files": {
+    "ignore": [".next", "out", "node_modules", ".git"]
+  },
+
+  /* Configuração de formatação (Prettier-like)
+   * Padroniza indent, quebras de linha, espaçamento, etc
+   */
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+
+  /* Linter (ESLint-like)
+   * Detecta problemas de código, más práticas, bugs em potencial
+   * "recommended": true ativa regras recomendadas, com exceções abaixo
+   */
+  "linter": {
+    "enabled": true,
+    "rules": {
+      /* Regras recomendadas do Biome */
+      "recommended": true,
+
+      /* Regras suspensas por natureza do projeto */
+      "suspicious": {
+        /* Permitir índice de array como key em React é seguro para listas estáticas mock */
+        "noArrayIndexKey": "off"
+      },
+
+      "style": {
+        /* Permitir non-null assertions (!) onde há garantia de valor */
+        "noNonNullAssertion": "off",
+        /* Permitir reatribuição de parâmetros em PRNG (mulberry32) */
+        "noParameterAssign": "off"
+      },
+
+      "correctness": {
+        /* Permitir efeitos sem dependências listadas (ESLint-disable-next-line comentários já existem) */
+        "useExhaustiveDependencies": "off"
+      },
+
+      "a11y": {
+        /* Componentes wrapped (DropdownMenuTrigger) já têm type implícito */
+        "useButtonType": "off"
+      },
+
+      "complexity": {
+        /* forEach é aceitável em contextos específicos */
+        "noForEach": "off"
+      }
+    }
+  },
+
+  /* Regras específicas para JavaScript/TypeScript */
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",      /* Aspas duplas preferenciais */
+      "trailingCommas": "es5"       /* Vírgula final compatível com ES5 */
+    }
+  }
+}

@@ -1,65 +1,35 @@
 import type { Config } from "tailwindcss";
 
+/* Configuração do Tailwind CSS v4 (CSS-first)
+ *
+ * IMPORTANTE: Cores customizadas agora são definidas em src/app/globals.css via @theme
+ * Não defina cores aqui - elas vêm do CSS!
+ */
 const config: Config = {
+  /* Dark mode via classe CSS .dark (aplicado por next-themes) */
   darkMode: "class",
-  content: [
-    "./src/pages/**/*.{ts,tsx}",
-    "./src/components/**/*.{ts,tsx}",
-    "./src/app/**/*.{ts,tsx}",
-  ],
+
   theme: {
-    container: {
-      center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
-    },
     extend: {
-      colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        success: {
-          DEFAULT: "hsl(var(--success))",
-          foreground: "hsl(var(--success-foreground))",
+      /* Container responsivo customizado */
+      container: {
+        center: true,
+        padding: "2rem",
+        screens: {
+          "2xl": "1400px",
         },
       },
+
+      /* Border radius usando variável CSS --radius para consistência */
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+
+      /* Animações para componentes Radix UI (accordion)
+       * Necessário manter aqui pois requer acesso a variáveis Radix
+       */
       keyframes: {
         "accordion-down": {
           from: { height: "0" },
@@ -76,6 +46,8 @@ const config: Config = {
       },
     },
   },
+
+  /* Plugin para animações (compatível com v4) */
   plugins: [require("tailwindcss-animate")],
 };
 
